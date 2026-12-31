@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f3126">
+<title>MR DESIGN 塗鴉 QR 畫室</title>
+<meta name="description" content="貼上連結、寫一句話，畫成一張掃得到的手繪風 QR code，免費用、不用註冊。">
+<meta property="og:title" content="MR DESIGN 塗鴉 QR 畫室">
+<meta property="og:description" content="貼上連結、寫一句話，畫成一張掃得到的手繪風 QR code，免費用、不用註冊。">
+<meta property="og:image" content="https://mrdesigntw.github.io/qr-tool/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mrdesigntw.github.io/qr-tool/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="塗鴉 QR">
+<meta name="application-name" content="塗鴉 QR">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Noto+Serif+TC:wght@400;500;700&display=swap">
+<style>
+/* 和字型符號文具店同一套色值、字體與框線。這裡選的顏色才是主角：酒紅只留在招牌、分頁、主要按鈕與頁尾 */
+:root{color-scheme:light;--wall:#8f3126;--red:#a03427;--deep:#7d231b;--ink:#43241f;--mid:#6d473a;--iv:#fbf5e6;--paper:#fffefa;--soft:#f5ead3;--gold:#b8924a;--line:#cdb27c;--lin:#fdf8eb;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--on:inset 0 0 0 3px var(--red),inset 0 0 0 4px #e2bf7a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--wall);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--iv);color:var(--ink);font:16px/1.6 var(--serif);overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:30px 14px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+h1,h2{margin:0;font-weight:700;text-wrap:balance}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2f5d7c;outline-offset:2px}
+.fr{font:italic 500 19px/1.1 "Cormorant Garamond",serif;letter-spacing:.03em;color:#9c3024}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shop{background:var(--wall)}
+.fas{position:relative;display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(100%,520px);padding:15px clamp(16px,6.6vw,26px) 11px;color:#f3dfae;text-align:center}
+.fas::before{content:"";position:absolute;inset:6px 14px 4px;border:1px solid #d9b56c88;box-shadow:inset 0 0 0 3px var(--wall),inset 0 0 0 4px #d9b56c44;pointer-events:none}
+.fas .name{font:600 clamp(25px,8vw,31px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;white-space:nowrap}
+.fas small{display:block;margin-top:6px;font:500 14px/1.2 var(--serif);letter-spacing:.12em}
+.fas a{flex:none;position:relative;width:44px;height:44px;display:grid;place-items:center;color:inherit}.fas a svg{display:block;width:23px;fill:none;stroke:currentColor;stroke-width:1.5}
+.fas a:focus-visible,.foot a:focus-visible{outline-color:#f3dfae}
+.aw{position:relative;z-index:1;height:36px;background:linear-gradient(#0000 40%,#5a171233),repeating-linear-gradient(90deg,#fbf3df 0 13px,#b04636 13px 26px) 50% 0/520px;box-shadow:inset 0 9px 9px -6px #4d120c99}
+.aw::after{content:"";position:absolute;inset:100% 0 auto;height:15px;background:linear-gradient(#5a171233,#0000),repeating-linear-gradient(90deg,#fbf3df 0 13px,#b04636 13px 26px) 50% 0/520px;-webkit-mask:radial-gradient(ellipse 26px 14px at 26px 0,#000 97%,#0000) 50% 0/52px 15px;mask:radial-gradient(ellipse 26px 14px at 26px 0,#000 97%,#0000) 50% 0/52px 15px}
+</style>
+<header class="shop">
+  <div class="fas">
+    <a href="https://www.instagram.com/mr.design.tw" aria-label="MR DESIGN Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+    <div class="name">MR DESIGN<small>塗鴉 QR 畫室</small></div>
+    <a href="https://mrdesigntw.com/?utm_source=qr_tool&amp;utm_medium=referral&amp;utm_campaign=doodle_qr" aria-label="MR DESIGN 官方網站"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></a>
+  </div>
+  <div class="aw" aria-hidden="true"></div>
+</header>
+<main>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;justify-items:center;text-align:center}
+.say{display:grid;gap:10px;justify-items:center}
+.head h1{font-size:clamp(26px,7.6vw,31px);line-height:1.3;letter-spacing:.02em}
+.head .lede{color:var(--mid);max-width:30em}
+/* 櫥窗：和文具店同一扇窗、同一塊招牌、同一隻店長 */
+.win{position:relative;width:min(100%,300px);margin-top:8px;aspect-ratio:360/322;border:8px solid var(--lin);border-bottom:0;border-radius:50% 50% 0 0/24% 24% 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--gold),0 0 0 5px #7a261c,0 0 0 6px #d9b56c}
+.win::after{content:"";position:absolute;inset:0;border-radius:50% 50% 0 0/23% 23% 0 0;box-shadow:inset 0 0 0 1px var(--gold),inset 0 12px 26px #5b2f1a66;pointer-events:none}
+.win>.sc{position:absolute;inset:0;width:100%;height:100%}
+.board{position:absolute;inset:8.5% 8% auto;aspect-ratio:960/336;filter:drop-shadow(0 7px 6px #5b2f1a55)}
+.board>img{position:absolute;inset:0;width:100%;height:100%}.board>div{position:absolute;inset:34% 9% 10%;display:grid;place-items:center}
+#sg{max-width:100%;overflow:hidden;white-space:pre;color:#9c3024;line-height:1.35;font-family:var(--serif)}
+.cat{position:absolute;left:4.4%;bottom:6.4%;width:47.1%;padding:0;border:0;background:none;cursor:pointer}.cat img{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.tip{position:absolute;left:36%;top:48.5%;margin:0;padding:2px 10px;font-size:14px;line-height:1.5;white-space:nowrap;background:#fffdf6;border:1px solid var(--gold);border-radius:12px 12px 12px 2px}
+#dn.pop{animation:pop .5s ease-out}@keyframes pop{0%{transform:translateY(0) scale(1.04,.92)}35%{transform:translateY(-9%) scale(.98,1.04)}70%{transform:translateY(0) scale(1.03,.96)}}
+.strip{display:flex;justify-content:center;width:100%;gap:18px;height:46px;overflow:hidden;border:solid var(--gold);border-width:1px 0;box-shadow:inset 0 3px 0 var(--iv),inset 0 4px 0 #c5a56666,inset 0 -3px 0 var(--iv),inset 0 -4px 0 #c5a56666;padding:9px 0}
+.strip svg{flex:0 0 auto;width:26px;height:26px;fill:none;stroke:#9c3024;stroke-width:.62;stroke-linecap:round;stroke-linejoin:round}
+.strip svg:nth-child(3n+2){stroke:var(--gold)}
+@media (min-width:760px){.head{grid-template-columns:340px minmax(0,1fr);gap:26px 48px;align-items:center;text-align:left}.win{width:340px}.say{justify-items:start}.head h1{font-size:44px}.strip{grid-column:1/-1}}
+</style>
+<header class="head">
+  <div class="win"><img class="sc" src="scene.webp" width="1032" height="942" alt="">
+    <div class="board" aria-hidden="true"><img src="sign.webp" width="960" height="336" alt=""><div><span id="sg">Hello</span></div></div>
+    <button class="cat" id="cat" type="button" aria-label="請貓店長換一張塗鴉 QR"><img id="dn" src="donut-sit.webp" width="436" height="440" alt=""></button>
+    <p class="tip" id="tip" aria-hidden="true">點我換一張</p></div>
+  <div class="say">
+  <p class="fr" lang="fr">Petits dessins à scanner</p>
+  <h1>把連結，<wbr>畫成一張小畫。</h1>
+  <p class="lede">貼上連結，寫一句話，再挑幾個喜歡的塗鴉。畫出來的 QR code 照樣掃得到，可以印在小卡、包裝或活動立牌上。</p>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+</header>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:760px){.work{grid-template-columns:minmax(0,1fr) minmax(0,372px)}}
+.paper{background:#fff;border:1px solid var(--gold);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #c5a56666,0 3px 6px #6b4a2433;border-radius:3px;padding:16px;display:grid;gap:10px}
+.paper img{display:block;width:100%;height:auto;background:#fff}
+.paper img.clear{background:repeating-conic-gradient(#e9ecea 0 25%,#fff 0 50%) 0 0/20px 20px}
+.paper .empty{aspect-ratio:1;display:grid;place-items:center;color:var(--mid);text-align:center;padding:24px}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mid);font-size:14px;padding:0 4px 2px}
+.pill{border:1px solid var(--line);border-radius:3px;padding:2px 12px;font-weight:500;font-size:14px;background:var(--soft);color:#9c3024}
+.pill.bad{background:#fbe9cf;color:#7a4700}
+.pill.idle{background:var(--paper);color:var(--mid)}
+.notes{display:grid;gap:6px;font-size:15px;color:#7a4700}
+.notes:empty{display:none}
+.sample{font-size:15px;color:var(--mid)}
+.preview{display:grid;gap:10px}
+@media (min-width:760px){.preview{position:sticky;top:16px}.paper img{max-height:calc(100vh - 150px);object-fit:contain}}
+</style>
+<div class="work">
+  <section class="preview" aria-label="預覽">
+    <div class="paper">
+      <img id="out" alt="塗鴉 QR code 預覽" hidden>
+      <div class="empty" id="empty">正在畫第一張…</div>
+      <div class="status"><span class="pill idle" id="scan">準備中</span><span id="meta"></span></div>
+    </div>
+    <p class="sample" id="sample">這張是範例，掃了會到 MR DESIGN 官網。換成你的連結，就會馬上重畫。</p>
+    <div class="notes" id="notes" role="status"></div>
+  </section>
+
+<style>
+/* 設定區＝文具店的斗櫃：木框、象牙條紋內襯、一排小抽屜 */
+.form{position:relative;padding:0 12px 6px;background:linear-gradient(90deg,#dccaa5,#f6eedc 4% 96%,#d6c39c);box-shadow:inset 1px 0 0 var(--gold),inset -1px 0 0 var(--gold),inset 0 1px 0 var(--gold),0 10px 14px #6b4a2433}
+.inn{margin-inline:-3px;padding:22px 14px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;background:linear-gradient(#4a241244,#4a241200 16px),linear-gradient(90deg,#4a24122b,#4a241200 7px calc(100% - 7px),#4a24122b),repeating-linear-gradient(90deg,var(--lin) 0 11px,#f7ead4 11px 12px,var(--lin) 12px 15px,#f7ead4 15px 16px)}
+.leg{display:block;width:100%;height:36px;margin-bottom:-6px;filter:drop-shadow(0 5px 4px #6b4a2433)}
+.field{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.field label,.field .lab{font-weight:700;font-size:16px}
+.field input[type=text],.field input[type=url]{width:100%;height:46px;padding:0 15px;border:1px solid var(--gold);border-radius:3px;background:var(--paper);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #b8924a44;-webkit-appearance:none}
+.field input::placeholder{color:var(--mid);opacity:1}
+.hint{font-size:14px;color:var(--mid)}
+.inks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:3px}
+.inks label{position:relative;width:40px;height:40px;border-radius:50%;cursor:pointer;display:block;border:1px solid var(--gold);box-shadow:inset 0 0 0 2px #ffffff99}
+.inks input[type=radio]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.inks label:has(input:checked){outline:2.5px solid var(--red);outline-offset:2px}
+.inks label:has(input:focus-visible){outline:3px solid #2f5d7c;outline-offset:2px}
+.inks .custom{background:conic-gradient(#e2574c,#e9b43c,#6fa35e,#4a90b8,#7f6a9c,#d1698f,#e2574c)}
+.inks input[type=color]{width:46px;height:40px;padding:3px;border:1px solid var(--gold);border-radius:3px;background:var(--paper)}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{flex:1 1 auto;min-height:46px;padding:0 16px;border-radius:3px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.btn:active{opacity:.6}
+.btn.main{flex-basis:100%;min-height:52px;border:0;background:var(--red);color:#fdf3da;font-size:18px;letter-spacing:.06em;box-shadow:var(--on)}
+.btn.main:active{opacity:1;background:var(--deep)}
+.tabs{display:flex;gap:3px;margin-inline:-12px;padding:6px 6px 8px;background:linear-gradient(#cdb789,#e9dcbf 5px);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.tabs button{flex:1 1 0;position:relative;height:54px;padding:0 1px 14px;border:0;font-size:16px;white-space:nowrap;cursor:pointer;border-radius:2px;background:linear-gradient(#fffaf0,#f3e8d1);box-shadow:0 0 0 1px #c9ae76,inset 0 0 0 3px #fbf4e4,inset 0 0 0 4px #c5a56655,0 2px 3px #6b4a2444}
+.tabs button::after{content:"";position:absolute;left:50%;bottom:9px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe7ae,#c99a43 55%,#8b6222);box-shadow:0 1px 1px #5b301688}
+.tabs button[aria-selected=true]{background:var(--red);color:#fdf3da;box-shadow:0 0 0 1px var(--deep),var(--on),0 5px 6px #6b4a2477;transform:translateY(2px)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.field input[type=file]{width:100%;font-size:14px}
+.field input[type=file]::file-selector-button{min-height:44px;margin-right:10px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.btn.small{flex:none;min-height:44px;padding:0 13px;font-size:15px;background:var(--soft)}
+.putcat{justify-self:start;display:flex;align-items:center;gap:8px}.putcat img{width:auto;height:34px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg label{position:relative;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:3px;font-size:15px;font-weight:400;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--paper)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--red);background:var(--soft);color:#9c3024;font-weight:700;box-shadow:inset 0 0 0 1px var(--red)}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid #2f5d7c;outline-offset:2px}
+.seg .dot{width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
+.field .check{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:400}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.packhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.packhead span{font-size:15px;color:var(--mid)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.chips label{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 3px 7px;border:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:400;line-height:1.3;text-align:center;color:var(--mid);background:var(--paper);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #c5a56640;opacity:.5}
+.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chips svg{width:34px;height:34px;stroke:#9c3024;fill:none;stroke-width:.6;stroke-linecap:round;stroke-linejoin:round}
+.chips label:has(input:checked){opacity:1;border-color:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #c5a56699,0 2px 4px #6b4a2433}
+</style>
+  <div>
+  <section class="form" aria-label="設定">
+    <div class="tabs" role="tablist" aria-label="設定分類">
+      <button type="button" role="tab" id="tab-content" aria-controls="panel-content" aria-selected="true">內容</button>
+      <button type="button" role="tab" id="tab-color" aria-controls="panel-color" aria-selected="false" tabindex="-1">顏色</button>
+      <button type="button" role="tab" id="tab-style" aria-controls="panel-style" aria-selected="false" tabindex="-1">風格</button>
+      <button type="button" role="tab" id="tab-art" aria-controls="panel-art" aria-selected="false" tabindex="-1">插畫</button>
+    </div>
+    <div class="inn">
+    <div class="panel" role="tabpanel" id="panel-content" aria-labelledby="tab-content">
+    <div class="field">
+      <label for="url">連結</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" value="https://mrdesigntw.com">
+      <span class="hint">連結越短，能畫字和塗鴉的空間越大。</span>
+    </div>
+    <div class="field">
+      <label for="msg">畫在碼上的字（可留空）</label>
+      <input id="msg" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Happy day" value="Hello">
+      <span class="hint">可以畫英文、數字和 ! ? . , ' - + : / ♥。中文筆畫太多，格子畫不下。</span>
+    </div>
+    <div class="field">
+      <label for="cap">碼下方的提示字（可留空）</label>
+      <input id="cap" type="text" maxlength="24" autocomplete="off" placeholder="掃我預約" value="">
+      <label class="check"><input type="checkbox" id="frame">加外框</label>
+      <span class="hint">提示字寫在碼的外面，所以中文也可以。</span>
+    </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-color" aria-labelledby="tab-color" hidden>
+    <div class="field">
+      <span class="lab" id="modelab">配色</span>
+      <div class="seg" role="radiogroup" aria-labelledby="modelab">
+        <label><input type="radio" name="mode" id="mode1" value="one" checked>單色</label>
+        <label><input type="radio" name="mode" id="mode2" value="duo">雙色</label>
+        <label><input type="radio" name="mode" id="mode3" value="multi">彩色</label>
+      </div>
+      <span class="hint" id="modehint">整張用同一個顏色。</span>
+    </div>
+    <div class="field">
+      <span class="lab" id="inklab">墨水顏色</span>
+      <div class="inks" role="radiogroup" aria-labelledby="inklab">
+        <label style="background:#8f3126" title="酒紅"><input type="radio" name="ink" id="ink4" value="#8f3126" aria-label="酒紅" checked></label>
+        <label style="background:#45584c" title="MR DESIGN 墨綠"><input type="radio" name="ink" id="ink1" value="#45584c" aria-label="MR DESIGN 墨綠"></label>
+        <label style="background:#292e29" title="墨黑"><input type="radio" name="ink" id="ink23" value="#292e29" aria-label="墨黑"></label>
+        <label style="background:#a87960" title="陶土"><input type="radio" name="ink" id="ink24" value="#a87960" aria-label="陶土"></label>
+        <label style="background:#1f5c3a" title="深綠"><input type="radio" name="ink" id="ink8" value="#1f5c3a" aria-label="深綠"></label>
+        <label style="background:#141414" title="黑"><input type="radio" name="ink" id="ink2" value="#141414" aria-label="黑"></label>
+        <label style="background:#1d3a8a" title="藏青"><input type="radio" name="ink" id="ink3" value="#1d3a8a" aria-label="藏青"></label>
+        
+        <label style="background:#5a3a22" title="咖啡"><input type="radio" name="ink" id="ink5" value="#5a3a22" aria-label="咖啡"></label>
+        <label style="background:#4b2a7a" title="紫"><input type="radio" name="ink" id="ink6" value="#4b2a7a" aria-label="紫"></label>
+        <label style="background:#d6336c" title="莓粉"><input type="radio" name="ink" id="ink9" value="#d6336c" aria-label="莓粉"></label>
+        <label style="background:#e64980" title="蜜桃粉"><input type="radio" name="ink" id="ink10" value="#e64980" aria-label="蜜桃粉"></label>
+        <label style="background:#e8590c" title="珊瑚橘"><input type="radio" name="ink" id="ink11" value="#e8590c" aria-label="珊瑚橘"></label>
+        <label style="background:#d99a00" title="蜂蜜黃"><input type="radio" name="ink" id="ink12" value="#d99a00" aria-label="蜂蜜黃"></label>
+        <label style="background:#1c7ed6" title="天藍"><input type="radio" name="ink" id="ink13" value="#1c7ed6" aria-label="天藍"></label>
+        <label style="background:#339af0" title="晴空藍"><input type="radio" name="ink" id="ink14" value="#339af0" aria-label="晴空藍"></label>
+        <label style="background:#0c8599" title="湖水綠"><input type="radio" name="ink" id="ink15" value="#0c8599" aria-label="湖水綠"></label>
+        <label style="background:#12a37a" title="薄荷綠"><input type="radio" name="ink" id="ink16" value="#12a37a" aria-label="薄荷綠"></label>
+        <label style="background:#7048e8" title="薰衣草"><input type="radio" name="ink" id="ink17" value="#7048e8" aria-label="薰衣草"></label>
+        <label class="custom" title="自訂"><input type="radio" name="ink" id="ink7" value="custom" aria-label="自訂顏色"></label>
+        <input type="color" id="inkc" value="#0b5d6b" aria-label="選自訂顏色">
+      </div>
+    </div>
+    <div class="field" id="ink2field" hidden>
+      <span class="lab" id="ink2lab">填色</span>
+      <div class="inks" role="radiogroup" aria-labelledby="ink2lab">
+        <label style="background:#f0e08a" title="奶油黃"><input type="radio" name="ink2" id="inkb1" value="#f0e08a" aria-label="奶油黃" checked></label>
+        <label style="background:#ffc9d9" title="櫻花粉"><input type="radio" name="ink2" id="inkb2" value="#ffc9d9" aria-label="櫻花粉"></label>
+        <label style="background:#bfe0ff" title="寶寶藍"><input type="radio" name="ink2" id="inkb3" value="#bfe0ff" aria-label="寶寶藍"></label>
+        <label style="background:#bfead2" title="薄荷"><input type="radio" name="ink2" id="inkb4" value="#bfead2" aria-label="薄荷"></label>
+        <label style="background:#ddd0ff" title="薰衣草"><input type="radio" name="ink2" id="inkb5" value="#ddd0ff" aria-label="薰衣草"></label>
+        <label style="background:#ffd8b8" title="蜜桃"><input type="radio" name="ink2" id="inkb6" value="#ffd8b8" aria-label="蜜桃"></label>
+        <label class="custom" title="自訂"><input type="radio" name="ink2" id="inkb0" value="custom" aria-label="自訂填色"></label>
+        <input type="color" id="inkc2" value="#ffe066" aria-label="選自訂填色">
+      </div>
+      <span class="hint">填色要選淺色，太深會被當成黑格而掃不到。</span>
+    </div>
+    <div class="field">
+      <span class="lab" id="paperlab">紙張</span>
+      <div class="seg" role="radiogroup" aria-labelledby="paperlab">
+        <label><input type="radio" name="paper" id="paper1" value="#ffffff" checked><span class="dot" style="background:#fff"></span>白</label>
+        <label><input type="radio" name="paper" id="paper2" value="#f5f1ea"><span class="dot" style="background:#f5f1ea"></span>米白</label>
+        <label><input type="radio" name="paper" id="paper4" value="#fff3bf"><span class="dot" style="background:#fff3bf"></span>奶油黃</label>
+        <label><input type="radio" name="paper" id="paper5" value="#ffe3ec"><span class="dot" style="background:#ffe3ec"></span>櫻花粉</label>
+        <label><input type="radio" name="paper" id="paper6" value="#e0f0ff"><span class="dot" style="background:#e0f0ff"></span>寶寶藍</label>
+        <label><input type="radio" name="paper" id="paper7" value="#e3f6ec"><span class="dot" style="background:#e3f6ec"></span>薄荷</label>
+        <label><input type="radio" name="paper" id="paper3" value=""><span class="dot" style="background:repeating-conic-gradient(#cfd4d0 0 25%,#fff 0 50%) 0 0/8px 8px"></span>透明</label>
+      </div>
+      <span class="hint">透明底適合疊在海報上，記得底下要是淺色。</span>
+    </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden>
+    <div class="field">
+      <span class="lab" id="stylelab">筆觸</span>
+      <div class="seg" role="radiogroup" aria-labelledby="stylelab">
+        <label><input type="radio" name="style" id="style1" value="marker" checked>麥克筆</label>
+        <label><input type="radio" name="style" id="style2" value="pen">簽字筆</label>
+        <label><input type="radio" name="style" id="style3" value="crayon">蠟筆</label>
+        <label><input type="radio" name="style" id="style4" value="clean">精緻線條</label>
+      </div>
+      <span class="hint">麥克筆最好掃。精緻線條不抖、轉角俐落，像向量圖示。簽字筆和蠟筆線條細，印小張時請先試掃。</span>
+    </div>
+    <div class="field">
+      <span class="lab" id="sizelab">塗鴉大小</span>
+      <div class="seg" role="radiogroup" aria-labelledby="sizelab">
+        <label><input type="radio" name="size" id="size1" value="small" checked>小塗鴉</label>
+        <label><input type="radio" name="size" id="size2" value="big">大圖示</label>
+      </div>
+      <span class="hint">大圖示會先畫幾個放大的塗鴉，配「雙色」填色最好看。</span>
+    </div>
+    <div class="field">
+      <span class="lab">塗鴉</span>
+      <div class="packhead"><span>MR DESIGN</span><button class="btn small" type="button" data-pack="brand">全選／全不選</button></div>
+      <div class="chips" id="chips-brand"></div>
+      <div class="packhead"><span>一般</span><button class="btn small" type="button" data-pack="base">全選／全不選</button></div>
+      <div class="chips" id="chips-base"></div>
+      <span class="hint">只會從勾選的裡面挑；格子不夠時不會每個都畫到。</span>
+    </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-art" aria-labelledby="tab-art" hidden>
+    <div class="field">
+      <label for="imgfile">中間放一張圖</label>
+      <input type="file" id="imgfile" accept="image/*">
+      <button class="btn small putcat" type="button" id="putcat"><img src="donut-sit.webp" width="436" height="440" alt="">放店長 Donut</button>
+      <div class="seg" role="radiogroup" aria-label="中間圖片大小">
+        <label><input type="radio" name="imgsize" id="imgsize1" value="7">小</label>
+        <label><input type="radio" name="imgsize" id="imgsize2" value="9" checked>中</label>
+        <label><input type="radio" name="imgsize" id="imgsize3" value="11">大</label>
+      </div>
+      <button class="btn small" type="button" id="imgclear" hidden>拿掉中間的圖</button>
+      <span class="hint">Logo 或小插畫都可以，去背的 PNG 最好看。圖底下的格子會自動配合圖的明暗，所以不會影響掃描。</span>
+    </div>
+    <div class="field">
+      <label for="bgfile">插畫當外框或底圖</label>
+      <input type="file" id="bgfile" accept="image/*">
+      <div class="seg" role="radiogroup" aria-label="插畫用法">
+        <label><input type="radio" name="bgmode" id="bgmode1" value="border" checked>插畫邊框</label>
+        <label><input type="radio" name="bgmode" id="bgmode2" value="wash">淡淡的底圖</label>
+      </div>
+      <button class="btn small" type="button" id="bgclear" hidden>拿掉插畫</button>
+      <span class="hint">邊框：碼放在紙卡上，插畫露在四周。底圖：插畫淡淡鋪在碼後面，圖太花時可能掃不到，看掃描測試結果。</span>
+    </div>
+    <span class="hint">圖片只在你這台裝置的瀏覽器裡處理，不會上傳到任何地方。</span>
+    </div>
+    <div class="actions">
+      <button class="btn main" type="button" id="again">換一張</button>
+      <button class="btn" type="button" id="png" hidden>下載 PNG</button>
+      <button class="btn" type="button" id="svg" hidden>下載 SVG</button>
+    </div>
+    <span class="hint" id="savehint">長按圖片就能存到相簿。</span>
+    </div>
+  </section>
+  <svg class="leg" preserveAspectRatio="none" viewBox="0 0 360 40" aria-hidden="true"><path fill="#f3e8d1" stroke="#c5a566" d="M.5 0h359v7c-6 3-9 8-11 15-1 7-3 13-7 17h-9c-1-9-3-19-14-22-18-4-36 3-56 3-32 0-46 14-82 14s-50-14-82-14c-20 0-38-7-56-3-11 3-13 13-14 22h-9c-4-4-6-10-7-17C10 15 7 10 .5 7z"/><path fill="none" stroke="#c5a566" d="M40 9c40-5 72 7 104 8M320 9c-40-5-72 7-104 8"/><g fill="#b8924a"><path d="M180 25c-4-4-6-9 0-17 6 8 4 13 0 17z"/><path d="M176 23c-9 2-15-1-18-7 8-2 14 1 18 7zM184 23c9 2 15-1 18-7-8-2-14 1-18 7z"/></g></svg>
+  </div>
+</div>
+
+<style>
+.last{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media (min-width:760px){.last{grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:48px}}
+.next{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #c5a56666,0 3px 6px #6b4a2433;color:inherit;text-decoration:none}
+.next i{flex:none;width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);background:url(donut-happy.webp) 50% 40%/82% no-repeat #e3c096}
+.next b{display:block;font-size:18px;line-height:1.4}.next span span{display:block;font-size:15px;color:var(--mid)}
+.next u{display:inline-block;margin-top:4px;color:#9c3024;text-underline-offset:4px}
+.how{display:grid;gap:10px;color:var(--mid)}
+.how h2{font-size:22px;line-height:1.4;color:var(--ink)}
+.how b{color:var(--ink);font-weight:700}
+</style>
+<div class="last">
+<section class="how" aria-label="說明">
+  <p class="fr" lang="fr">Comment ça marche</p>
+  <h2>為什麼畫成這樣還掃得到。</h2>
+  <p>QR code 裡有一部分格子可以自由決定黑白。這個工具把字和塗鴉排進那些格子，每一筆都剛好踩在真正的黑格上，所以內容沒有被破壞。旁邊那些小波浪，是連結本身的資料。</p>
+  <p><b>印出來之前</b>請用自己的手機實際掃一次；印太小，或印在有紋路的材質上，會比較難掃。</p>
+</section>
+<a class="next" href="https://font.mrdesigntw.com/?utm_source=qr_tool&amp;utm_medium=referral&amp;utm_campaign=doodle_qr"><i aria-hidden="true"></i><span><span>隔壁也是 Donut 顧店</span><b>可愛字型符號文具店</b><u>去逛逛</u></span></a>
+</div>
+
+</main>
+
+<style>
+.foot{background:var(--wall);color:#f3dfae;border-top:1px solid var(--gold);box-shadow:inset 0 4px 0 var(--wall),inset 0 5px 0 #d9b56c66}
+.foot .in{max-width:748px;margin:0 auto;padding:36px 14px 60px;display:grid;gap:18px;justify-items:center;text-align:center;font-size:15px}
+.foot img{display:block;width:140px;height:auto}
+.foot .about{display:grid;gap:14px;max-width:30em;justify-items:center}
+.foot .pv{font-size:14px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center}
+.foot nav a{padding:10px 12px;color:inherit;text-underline-offset:4px}
+</style>
+<footer class="foot">
+  <div class="in">
+    <div class="about">
+      <img src="logo-white.png" alt="MR DESIGN" width="560" height="249">
+      <p>MR DESIGN 是台北的香氛藝術體驗品牌。從調香出發，延伸到玻璃工藝與多媒材創作。</p>
+    </div>
+    <nav aria-label="MR DESIGN 連結">
+      <a href="https://mrdesigntw.com/experiences?utm_source=qr_tool&amp;utm_medium=referral&amp;utm_campaign=doodle_qr">看體驗課程</a>
+      <a href="https://lin.ee/20XPgPX">LINE 預約</a>
+      <a href="https://www.instagram.com/mr.design.tw">Instagram</a>
+      <a href="https://mrdesigntw.com/?utm_source=qr_tool&amp;utm_medium=referral&amp;utm_campaign=doodle_qr">官方網站</a>
+    </nav>
+    <p class="pv">本站以 Google Analytics 統計使用次數，不會記錄你的連結、文字和圖片。</p>
+  </div>
+</footer>
+
+<script>
+/* 存檔：手機開分享選單（可以存進相簿），電腦直接下載 */
+window.claude = { use: function (n) {
+  if (n !== 'downloads') return Promise.resolve(null);
+  return Promise.resolve({ save: function (o) {
+    var b = o.data instanceof Blob ? o.data : new Blob([o.data], { type: 'image/svg+xml' }), f = new File([b], o.filename, { type: b.type });
+    if (/png/.test(b.type) && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] }))
+      return navigator.share({ files: [f] }).catch(function (e) { if (e.name !== 'AbortError') link(); });
+    link();
+    return Promise.resolve();
+    function link() { var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = o.filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
+  } });
+} };
+</script>
+<script src="jsQR.js"></script>
+<script src="doodleqr.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var seed = 1 + Math.floor(Math.random() * 9000), last = null, dl = null, timer = 0, objUrl = null;
+  var DEF_URL = 'https://mrdesigntw.com', DEF_MSG = 'Hello';
+
+  var CAP_FONT = '"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+  /* doodle chips */
+  DoodleQR.DOODLES.forEach(function (d) {
+    var sh = d.shape, pad = 1, w = sh.maxX - sh.minX + 2 * pad, h = sh.maxY - sh.minY + 2 * pad, m = Math.max(w, h);
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', (sh.minX - pad - (m - w) / 2) + ' ' + (sh.minY - pad - (m - h) / 2) + ' ' + m + ' ' + m);
+    svg.setAttribute('aria-hidden', 'true');
+    sh.strokes.forEach(function (st) {
+      var p = document.createElementNS(NS, 'path'), dd = '';
+      st.forEach(function (c, i) { dd += (i ? 'L' : 'M') + c[0] + ' ' + c[1]; });
+      if (st.length === 1) dd += 'l0.01 0';
+      p.setAttribute('d', dd); svg.appendChild(p);
+    });
+    var lab = document.createElement('label'), inp = document.createElement('input'), sp = document.createElement('span');
+    inp.type = 'checkbox'; inp.id = 'd_' + d.id; inp.checked = true; inp.dataset.pack = d.pack || 'base';
+    sp.textContent = d.name;
+    lab.appendChild(inp); lab.appendChild(svg); lab.appendChild(sp);
+    $(d.pack === 'brand' ? 'chips-brand' : 'chips-base').appendChild(lab);
+    inp.addEventListener('change', function () { make(); });
+  });
+  document.querySelectorAll('button[data-pack]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var boxes = document.querySelectorAll('input[data-pack="' + b.dataset.pack + '"]'), allOn = true;
+      boxes.forEach(function (x) { if (!x.checked) allOn = false; });
+      boxes.forEach(function (x) { x.checked = !allOn; });
+      make();
+    });
+  });
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', strip = $('strip'), list = DoodleQR.DOODLES, i;
+    for (i = 0; i < 40; i++) {
+      var sh = list[(i * 7) % list.length].shape, pad = 1, w = sh.maxX - sh.minX + 2 * pad, h = sh.maxY - sh.minY + 2 * pad, m = Math.max(w, h), svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', (sh.minX - pad - (m - w) / 2) + ' ' + (sh.minY - pad - (m - h) / 2) + ' ' + m + ' ' + m);
+      sh.strokes.forEach(function (st) {
+        var p = document.createElementNS(NS, 'path'), dd = '';
+        st.forEach(function (c, k) { dd += (k ? 'L' : 'M') + c[0] + ' ' + c[1]; });
+        if (st.length === 1) dd += 'l0.01 0';
+        p.setAttribute('d', dd); svg.appendChild(p);
+      });
+      strip.appendChild(svg);
+    }
+  })();
+  function pickedDoodles() {
+    return DoodleQR.DOODLES.filter(function (d) { return $('d_' + d.id).checked; }).map(function (d) { return d.id; });
+  }
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function showTab(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') showTab(tabs[(i + 1) % tabs.length], true);
+      else if (e.key === 'ArrowLeft') showTab(tabs[(i + tabs.length - 1) % tabs.length], true);
+    });
+  });
+  function radio(name) { var r = document.querySelector('input[name=' + name + ']:checked'); return r ? r.value : ''; }
+  var RAINBOW = ['#d6336c', '#1c7ed6', '#e8590c', '#7048e8', '#0c8599', '#d99a00', '#12a37a'];
+  var MODE_HINT = { one: '整張用同一個顏色。', duo: '墨水畫外框線，塗鴉裡面塗上淺色。', multi: '字、定位方塊和線條用墨水顏色；每個塗鴉和小愛心各自換一個顏色。' };
+  function inkColor() {
+    var v = radio('ink'), main = !v || v === 'custom' ? $('inkc').value : v, mode = radio('mode') || 'one';
+    $('ink2field').hidden = mode !== 'duo';
+    $('modehint').textContent = MODE_HINT[mode];
+    if (mode === 'multi') return [main].concat(RAINBOW.filter(function (c) { return c !== main; }));
+    return main;
+  }
+  function fillColor() {
+    if (radio('mode') !== 'duo') return null;
+    var b = radio('ink2');
+    return !b || b === 'custom' ? $('inkc2').value : b;
+  }
+  var centerImg = null, backImg = null;
+  function lumOf(hex) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || '');
+    return m ? 0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16) : 255;
+  }
+  /* read a picked picture, shrink it, hand back {el, href} */
+  function loadPicture(file, maxSide, jpeg, done) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var href = jpeg ? c.toDataURL('image/jpeg', 0.86) : c.toDataURL('image/png'), out = new Image();
+        out.onload = function () { done({ el: out, href: href }); };
+        out.src = href;
+      };
+      im.onerror = function () { note(['這個檔案讀不出來，請換一張 PNG 或 JPG。']); };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  /* which modules under the picture read as dark */
+  function sampleDark(el, m, paper, ink) {
+    var u = 10, c = document.createElement('canvas'); c.width = c.height = m * u;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = paper || '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    var iw = el.naturalWidth, ih = el.naturalHeight, k = Math.min(c.width / iw, c.height / ih);
+    ctx.drawImage(el, (c.width - iw * k) / 2, (c.height - ih * k) / 2, iw * k, ih * k);
+    var d = ctx.getImageData(0, 0, c.width, c.height).data, T = (lumOf(ink) + lumOf(paper || '#ffffff')) / 2, dark = new Uint8Array(m * m);
+    for (var j = 0; j < m; j++) for (var i = 0; i < m; i++) {
+      var acc = 0, cnt = 0;
+      for (var y = 3; y < 7; y++) for (var x = 3; x < 7; x++) { var o = ((j * u + y) * c.width + i * u + x) * 4; acc += 0.299 * d[o] + 0.587 * d[o + 1] + 0.114 * d[o + 2]; cnt++; }
+      dark[j * m + i] = acc / cnt < T ? 1 : 0;
+    }
+    return dark;
+  }
+  function decoFor(pic) {
+    var cap = $('cap').value.trim(), frame = $('frame').checked, border = backImg && radio('bgmode') !== 'wash' ? 5 : 0;
+    if (!cap && !frame && !border) return null;
+    var deco = { frame: frame, caption: cap, font: CAP_FONT, fontSize: 2.4, border: border };
+    if (cap) {
+      try {
+        var ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = '700 100px ' + CAP_FONT;
+        var per = ctx.measureText(cap).width / 100, room = DoodleQR.geom(pic, deco).pw - 4;
+        if (per > 0) deco.fontSize = Math.max(1.1, Math.min(2.4, room / per));
+      } catch (e) {}
+    }
+    return deco;
+  }
+  function normUrl(s) {
+    s = s.trim();
+    if (s && !/^[a-z][a-z0-9+.-]*:/i.test(s) && /^[^\s\/]+\.[^\s\/]+/.test(s)) s = 'https://' + s;
+    return s;
+  }
+  function scanOK(pic, url, ink, paper, deco, x) {
+    if (typeof jsQR !== 'function') return null;
+    try {
+      var px = 6, c = document.createElement('canvas'), gm = DoodleQR.geom(pic, deco);
+      c.width = Math.round(gm.W * px); c.height = Math.round(gm.H * px);
+      var ctx = c.getContext('2d', { willReadFrequently: true });
+      DoodleQR.paint(ctx, pic, px, ink, paper || '#ffffff', deco, x);
+      var d = ctx.getImageData(0, 0, c.width, c.height), r = jsQR(d.data, c.width, c.height);
+      return !!r && r.data === url;
+    } catch (e) { return null; }
+  }
+  function note(lines) {
+    var box = $('notes'); box.textContent = '';
+    lines.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; box.appendChild(p); });
+  }
+  function setScan(cls, text) { var s = $('scan'); s.className = 'pill' + (cls ? ' ' + cls : ''); s.textContent = text; }
+
+  function make() {
+    var url = normUrl($('url').value), msg = $('msg').value, ink = inkColor(), fill = fillColor(), paper = radio('paper'), style = radio('style') || 'marker', picked = pickedDoodles(), notes = [];
+    $('sample').hidden = !(url === DEF_URL && msg === DEF_MSG && !centerImg && !backImg);
+    if (!url) {
+      $('out').hidden = true; $('empty').hidden = false; $('empty').textContent = '先貼上連結，就會開始畫。';
+      setScan('idle', '等待連結'); $('meta').textContent = ''; note([]); last = null; return;
+    }
+    var g = null, ok = null, s = seed, tries, deco = null;
+    var mainInk = typeof ink === 'string' ? ink : ink[0];
+    var image = centerImg ? { size: +radio('imgsize') || 9, dark: null } : null;
+    if (image) { try { image.dark = sampleDark(centerImg.el, image.size, paper, mainInk); } catch (e) { image = null; } }
+    var x = { fill: fill, image: image ? centerImg : null, back: backImg ? { el: backImg.el, href: backImg.href, wash: radio('bgmode') === 'wash' } : null };
+    try {
+      for (tries = 0; tries < 5; tries++) {
+        g = DoodleQR.generate({ url: url, message: msg, seed: s, style: style, doodles: picked, big: radio('size') === 'big', image: image });
+        deco = decoFor(g.pic);
+        ok = scanOK(g.pic, url, ink, paper, deco, x);
+        if (ok !== false) break;
+        s++;
+      }
+    } catch (e) {
+      $('out').hidden = true; $('empty').hidden = false; $('empty').textContent = '連結太長，畫不下。請改用短網址。';
+      setScan('bad', '畫不出來'); $('meta').textContent = ''; note([]); last = null; return;
+    }
+    seed = s;
+    var gm = DoodleQR.geom(g.pic, deco);
+    last = { g: g, url: url, ink: ink, x: x, paper: paper, deco: deco, png: null };
+    var px = 24, c = document.createElement('canvas');
+    c.width = Math.round(gm.W * px); c.height = Math.round(gm.H * px);
+    DoodleQR.paint(c.getContext('2d'), g.pic, px, ink, paper || null, deco, x);
+    $('out').classList.toggle('clear', !paper);
+    var mine = last;
+    c.toBlob(function (b) {
+      if (mine !== last || !b) return;
+      mine.png = b;
+      if (objUrl) URL.revokeObjectURL(objUrl);
+      objUrl = URL.createObjectURL(b);
+      $('out').src = objUrl; $('out').hidden = false; $('empty').hidden = true;
+    }, 'image/png');
+
+    if (ok === true) setScan('', '掃描測試通過');
+    else if (ok === false) { setScan('bad', '掃描測試沒過'); notes.push('這張在內建測試裡掃不出來。墨水太淺、填色太深或筆觸太細時常會這樣，換深一點的墨水、淺一點的填色或白色紙張、改用麥克筆，或按「換一張」。'); }
+    else setScan('idle', '請用手機掃一次確認');
+    $('meta').textContent = g.n + ' × ' + g.n + ' 格';
+    g.warn.forEach(function (w) {
+      if (w.indexOf('dropped:') === 0) notes.push('這些字畫不出來，已經略過：' + w.slice(8));
+      else if (w === 'split') notes.push('有單字太長，被拆成兩行。換短一點的字，或把連結縮短，會比較好看。');
+      else if (w === 'nofit') notes.push('字放不下，這張只畫了塗鴉。試試更短的字或更短的連結。');
+    });
+    if (g.risk > 0.6) notes.push('中間的圖有些地方跟底下的格子對不上，掃描會比較吃力。把圖改小一點，或把連結縮短。');
+    if (g.gaps) notes.push('有幾筆沒辦法連起來，字上會有小缺口。按「換一張」通常就好了。');
+    note(notes);
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(make, 220); }
+
+  ['url', 'msg', 'cap'].forEach(function (id) { $(id).addEventListener('input', soon); });
+  $('frame').addEventListener('change', make);
+  $('imgfile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    loadPicture(f, 600, false, function (p) { centerImg = p; $('imgclear').hidden = false; make(); });
+  });
+  $('bgfile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    loadPicture(f, 1600, true, function (p) { backImg = p; $('bgclear').hidden = false; make(); });
+  });
+  $('imgclear').addEventListener('click', function () { centerImg = null; $('imgfile').value = ''; this.hidden = true; make(); });
+  $('bgclear').addEventListener('click', function () { backImg = null; $('bgfile').value = ''; this.hidden = true; make(); });
+  document.querySelectorAll('input[name=paper],input[name=style],input[name=size],input[name=imgsize],input[name=bgmode]').forEach(function (r) { r.addEventListener('change', make); });
+  if (document.fonts && document.fonts.load) document.fonts.load('700 40px "Huninn"', '掃我預約').then(function () { if ($('cap').value) make(); }).catch(function () {});
+  $('inkc').addEventListener('input', function () { $('ink7').checked = true; soon(); });
+  $('inkc2').addEventListener('input', function () { $('inkb0').checked = true; soon(); });
+  document.querySelectorAll('input[name=ink2],input[name=mode]').forEach(function (r) { r.addEventListener('change', make); });
+  document.querySelectorAll('input[name=ink]').forEach(function (r) { r.addEventListener('change', make); });
+  $('again').addEventListener('click', function () { seed = seed + 1 + Math.floor(Math.random() * 50); make(); });
+
+  function save(filename, data) {
+    if (!dl || !data) return;
+    dl.save({ filename: filename, data: data }).catch(function (e) {
+      if (e && (e.code === 'declined' || e.code === 'rate_limited')) return;
+      $('png').hidden = $('svg').hidden = true;
+      $('savehint').textContent = '這裡沒辦法直接下載。長按圖片就能存到相簿。';
+    });
+  }
+  $('png').addEventListener('click', function () { if (last) save('doodle-qr.png', last.png); });
+  $('svg').addEventListener('click', function () { if (last) save('doodle-qr.svg', DoodleQR.toSVG(last.g.pic, last.ink, last.paper || null, last.deco, last.x)); });
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(function (d) {
+      if (!d) return;
+      dl = d; $('png').hidden = $('svg').hidden = false;
+      $('savehint').textContent = '也可以長按圖片直接存到相簿。';
+    }).catch(function () {});
+  }
+  make();
+})();
+</script>
+<script>
+/* 櫥窗：招牌跟著「畫在碼上的字」變，點貓店長等於按「換一張」 */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, back = 0, nap = 0;
+  function sign() {
+    var e = $('sg'), b = e.parentNode, z = 34;
+    e.textContent = $('msg').value.trim() || 'MR DESIGN';
+    do e.style.fontSize = z + 'px'; while ((e.scrollWidth > b.clientWidth || e.offsetHeight > b.clientHeight) && --z > 11);
+    e.style.textOverflow = 'ellipsis';
+  }
+  function donut(pose, word, ms) {
+    clearTimeout(back);
+    $('dn').src = 'donut-' + pose + '.webp'; $('tip').textContent = word || '點我換一張';
+    if (!ms) return;
+    $('dn').classList.remove('pop'); void $('dn').offsetWidth; $('dn').classList.add('pop');
+    back = setTimeout(donut, ms, 'sit');
+  }
+  function awake() {
+    clearTimeout(nap);
+    if (/sleep/.test($('dn').src)) donut('sit');
+    nap = setTimeout(donut, 45000, 'sleep', 'zzz…');
+  }
+  $('msg').addEventListener('input', sign);
+  addEventListener('resize', sign);
+  if (document.fonts) document.fonts.ready.then(sign);
+  sign();
+  $('again').addEventListener('click', function () { donut('happy', '換好一張了！', 2000); });
+  $('png').addEventListener('click', function () { donut('laugh', '帶回家吧～', 2000); });
+  $('cat').addEventListener('click', function () {
+    $('again').click();
+    var p = document.querySelector('.paper'), r = p.getBoundingClientRect();
+    if (r.top > innerHeight * .6) setTimeout(function () { p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }, 700);
+  });
+  /* 把店長放到碼中間：走和「選檔案」一樣的路 */
+  $('putcat').addEventListener('click', function () {
+    fetch('donut-sit.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var d = new DataTransfer();
+      d.items.add(new File([b], 'donut.webp', { type: 'image/webp' }));
+      $('imgfile').files = d.files;
+      $('imgfile').dispatchEvent(new Event('change'));
+    }).catch(function () { $('putcat').hidden = true; });
+  });
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (x) { addEventListener(x, awake, { passive: true }); });
+  awake();
+})();
+</script>
+<script>
+/* 使用統計（GA4，和官網同一個資源）。只記按了哪個按鈕，連結、文字和圖片一律不送。cookie 和官網分開 */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  if (location.hostname === 'qr.mrdesigntw.com') {
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-06DXLWP6GQ'; document.head.append(g);
+    gtag('js', new Date());
+    gtag('config', 'G-06DXLWP6GQ', { cookie_prefix: 'qr', cookie_domain: 'none', allow_google_signals: false, allow_ad_personalization_signals: false });
+  }
+  function ev(n, item) { gtag('event', n, item ? { tool_item: item } : {}); }
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) ev('tool_open_home');
+  var made = false;
+  document.getElementById('url').addEventListener('change', function () { if (!made && this.value) { made = true; ev('tool_qr_own_link'); } });
+  document.addEventListener('change', function (e) { if (e.target.type === 'file' && e.isTrusted) ev('tool_qr_picture', e.target.id === 'imgfile' ? 'center' : 'back'); }, true);
+  document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var a = e.target.closest('a[href]'), b = e.target.closest('button');
+    if (a) { var h = a.href; ev(/lin\.ee/.test(h) ? 'tool_click_line' : /instagram/.test(h) ? 'tool_click_ig' : /experiences/.test(h) ? 'tool_click_course' : /font\./.test(h) ? 'tool_click_font' : 'tool_click_site'); return; }
+    if (!b) return;
+    var n = { again: 'tool_qr_again', cat: 'tool_cat', png: 'tool_qr_save', svg: 'tool_qr_save', putcat: 'tool_qr_donut' }[b.id];
+    if (n) ev(n, /png|svg/.test(b.id) ? b.id : ''); else if (b.getAttribute('role') === 'tab') ev('tool_tab', b.id.slice(4));
+  }, true);
+})();
+</script>
+</body>
+</html>
