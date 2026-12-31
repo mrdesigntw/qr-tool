@@ -1,6 +1,6 @@
 # MR DESIGN 塗鴉 QR 畫室
 
-貼上連結、寫一句話，畫成一張掃得到的手繪風 QR code。
+貼上連結、寫一句話，畫成一張掃得到的手繪風 QR Code。
 
 - `index.html`：畫面與操作
 - `doodleqr.js`：QR code 運算與繪圖核心，不要改

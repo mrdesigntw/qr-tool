@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#8f3126">
 <title>MR DESIGN 塗鴉 QR 畫室</title>
-<meta name="description" content="貼上連結、寫一句話，畫成一張掃得到的手繪風 QR code，免費用、不用註冊。">
+<meta name="description" content="貼上連結、寫一句話，畫成一張掃得到的手繪風 QR Code，免費用、不用註冊。">
 <meta property="og:title" content="MR DESIGN 塗鴉 QR 畫室">
-<meta property="og:description" content="貼上連結、寫一句話，畫成一張掃得到的手繪風 QR code，免費用、不用註冊。">
+<meta property="og:description" content="貼上連結、寫一句話，畫成一張掃得到的手繪風 QR Code，免費用、不用註冊。">
 <meta property="og:image" content="https://qr.mrdesigntw.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,7 +62,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .head{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;justify-items:center;text-align:center}
 .say{display:grid;gap:10px;justify-items:center}
 .head h1{font-size:clamp(26px,7.6vw,31px);line-height:1.3;letter-spacing:.02em}
-.head .lede{color:var(--mid);max-width:30em}
+.head .lede{color:var(--mid);max-width:30em;text-wrap:balance}
 /* 櫥窗：和文具店同一扇窗、同一塊招牌、同一隻店長 */
 .win{position:relative;width:min(100%,300px);margin-top:8px;aspect-ratio:360/322;border:8px solid var(--lin);border-bottom:0;border-radius:50% 50% 0 0/24% 24% 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--gold),0 0 0 5px #7a261c,0 0 0 6px #d9b56c}
 .win::after{content:"";position:absolute;inset:0;border-radius:50% 50% 0 0/23% 23% 0 0;box-shadow:inset 0 0 0 1px var(--gold),inset 0 12px 26px #5b2f1a66;pointer-events:none}
@@ -81,12 +81,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <header class="head">
   <div class="win"><img class="sc" src="scene.webp" width="1032" height="942" alt="">
     <div class="board" aria-hidden="true"><img src="sign.webp" width="960" height="336" alt=""><div><span id="sg">Hello</span></div></div>
-    <button class="cat" id="cat" type="button" aria-label="請貓店長換一張塗鴉 QR"><img id="dn" src="donut-sit.webp" width="436" height="440" alt=""></button>
-    <p class="tip" id="tip" aria-hidden="true">點我換一張</p></div>
+    <button class="cat" id="cat" type="button" aria-label="請貓店長換幅畫"><img id="dn" src="donut-sit.webp" width="436" height="440" alt=""></button>
+    <p class="tip" id="tip" aria-hidden="true">換幅畫</p></div>
   <div class="say">
   <p class="fr" lang="fr">Petits dessins à scanner</p>
-  <h1>把連結，<wbr>畫成一張小畫。</h1>
-  <p class="lede">貼上連結，寫一句話，再挑幾個喜歡的塗鴉。畫出來的 QR code 照樣掃得到，可以印在小卡、包裝或活動立牌上。</p>
+  <h1>把連結，<br>畫成一張小畫。</h1>
+  <p class="lede">貼上網址，挑幾個喜歡的塗鴉，做成自己的 QR&nbsp;Code。印在小卡或包裝上，手機一掃就能打開連結。</p>
   </div>
   <div class="strip" id="strip" aria-hidden="true"></div>
 </header>
@@ -111,11 +111,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="work">
   <section class="preview" aria-label="預覽">
     <div class="paper">
-      <img id="out" alt="塗鴉 QR code 預覽" hidden>
+      <img id="out" alt="塗鴉 QR Code 預覽" hidden>
       <div class="empty" id="empty">正在畫第一張…</div>
       <div class="status"><span class="pill idle" id="scan">準備中</span><span id="meta"></span></div>
     </div>
-    <p class="sample" id="sample">這張是範例，掃了會到 MR DESIGN 官網。換成你的連結，就會馬上重畫。</p>
+    <p class="sample" id="sample">貼上你的網址，這裡就會顯示你的 QR Code。</p>
     <div class="notes" id="notes" role="status"></div>
   </section>
 
@@ -182,15 +182,15 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <span class="hint">連結越短，能畫字和塗鴉的空間越大。</span>
     </div>
     <div class="field">
-      <label for="msg">畫在碼上的字（可留空）</label>
+      <label for="msg">圖案裡的字（選填）</label>
       <input id="msg" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Happy day" value="Hello">
-      <span class="hint">可以畫英文、數字和 ! ? . , ' - + : / ♥。中文筆畫太多，格子畫不下。</span>
+      <span class="hint">可放英文、數字和符號，例如 Hello 或 ♥。中文請寫在下面那格。</span>
     </div>
     <div class="field">
-      <label for="cap">碼下方的提示字（可留空）</label>
-      <input id="cap" type="text" maxlength="24" autocomplete="off" placeholder="掃我預約" value="">
+      <label for="cap">圖案下方的說明（選填）</label>
+      <input id="cap" type="text" maxlength="24" autocomplete="off" placeholder="掃碼預約" value="逛逛 MR DESIGN">
+      <span class="hint">可以寫中文，例如「掃碼預約」。</span>
       <label class="check"><input type="checkbox" id="frame">加外框</label>
-      <span class="hint">提示字寫在碼的外面，所以中文也可以。</span>
     </div>
     </div>
     <div class="panel" role="tabpanel" id="panel-color" aria-labelledby="tab-color" hidden>
@@ -311,7 +311,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <span class="hint">圖片只在你這台裝置的瀏覽器裡處理，不會上傳到任何地方。</span>
     </div>
     <div class="actions">
-      <button class="btn main" type="button" id="again">換一張</button>
+      <button class="btn main" type="button" id="again">換個排列</button>
       <button class="btn" type="button" id="png" hidden>下載 PNG</button>
       <button class="btn" type="button" id="svg" hidden>下載 SVG</button>
     </div>
@@ -336,11 +336,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="last">
 <section class="how" aria-label="說明">
   <p class="fr" lang="fr">Comment ça marche</p>
-  <h2>為什麼畫成這樣還掃得到。</h2>
-  <p>QR code 裡有一部分格子可以自由決定黑白。這個工具把字和塗鴉排進那些格子，每一筆都剛好踩在真正的黑格上，所以內容沒有被破壞。旁邊那些小波浪，是連結本身的資料。</p>
-  <p><b>印出來之前</b>請用自己的手機實際掃一次；印太小，或印在有紋路的材質上，會比較難掃。</p>
+  <h2>這張小畫也能掃嗎？</h2>
+  <p>拿手機掃掃看，圖案裡藏著你的連結。</p>
+  <p>想印成小卡或貼紙？先照實際大小試印一張，確認手機掃得到，再整批印製。</p>
 </section>
-<a class="next" href="https://font.mrdesigntw.com/?utm_source=qr_tool&amp;utm_medium=referral&amp;utm_campaign=doodle_qr"><i aria-hidden="true"></i><span><span>隔壁也是 Donut 顧店</span><b>可愛字型符號文具店</b><u>去逛逛</u></span></a>
+<a class="next" href="https://font.mrdesigntw.com/?utm_source=qr_tool&amp;utm_medium=referral&amp;utm_campaign=doodle_qr"><i aria-hidden="true"></i><span><span>隔壁也是 Donut 顧店</span><b>可愛字型符號文具店</b><u>去隔壁逛逛</u></span></a>
 </div>
 
 </main>
@@ -583,7 +583,7 @@ window.claude = { use: function (n) {
     }, 'image/png');
 
     if (ok === true) setScan('', '掃描測試通過');
-    else if (ok === false) { setScan('bad', '掃描測試沒過'); notes.push('這張在內建測試裡掃不出來。墨水太淺、填色太深或筆觸太細時常會這樣，換深一點的墨水、淺一點的填色或白色紙張、改用麥克筆，或按「換一張」。'); }
+    else if (ok === false) { setScan('bad', '掃描測試沒過'); notes.push('這張在內建測試裡掃不出來。墨水太淺、填色太深或筆觸太細時常會這樣，換深一點的墨水、淺一點的填色或白色紙張、改用麥克筆，或按「換個排列」。'); }
     else setScan('idle', '請用手機掃一次確認');
     $('meta').textContent = g.n + ' × ' + g.n + ' 格';
     g.warn.forEach(function (w) {
@@ -592,7 +592,7 @@ window.claude = { use: function (n) {
       else if (w === 'nofit') notes.push('字放不下，這張只畫了塗鴉。試試更短的字或更短的連結。');
     });
     if (g.risk > 0.6) notes.push('中間的圖有些地方跟底下的格子對不上，掃描會比較吃力。把圖改小一點，或把連結縮短。');
-    if (g.gaps) notes.push('有幾筆沒辦法連起來，字上會有小缺口。按「換一張」通常就好了。');
+    if (g.gaps) notes.push('有幾筆沒辦法連起來，字上會有小缺口。按「換個排列」通常就好了。');
     note(notes);
   }
   function soon() { clearTimeout(timer); timer = setTimeout(make, 220); }
@@ -638,7 +638,7 @@ window.claude = { use: function (n) {
 })();
 </script>
 <script>
-/* 櫥窗：招牌跟著「畫在碼上的字」變，點貓店長等於按「換一張」 */
+/* 櫥窗：招牌跟著「圖案裡的字」變，點貓店長等於按「換個排列」 */
 (function () {
   var $ = function (id) { return document.getElementById(id); }, back = 0, nap = 0;
   function sign() {
@@ -649,7 +649,7 @@ window.claude = { use: function (n) {
   }
   function donut(pose, word, ms) {
     clearTimeout(back);
-    $('dn').src = 'donut-' + pose + '.webp'; $('tip').textContent = word || '點我換一張';
+    $('dn').src = 'donut-' + pose + '.webp'; $('tip').textContent = word || '換幅畫';
     if (!ms) return;
     $('dn').classList.remove('pop'); void $('dn').offsetWidth; $('dn').classList.add('pop');
     back = setTimeout(donut, ms, 'sit');
@@ -663,13 +663,15 @@ window.claude = { use: function (n) {
   addEventListener('resize', sign);
   if (document.fonts) document.fonts.ready.then(sign);
   sign();
-  $('again').addEventListener('click', function () { donut('happy', '換好一張了！', 2000); });
+  $('again').addEventListener('click', function () { donut('happy', '換好了！', 2000); });
   $('png').addEventListener('click', function () { donut('laugh', '帶回家吧～', 2000); });
   $('cat').addEventListener('click', function () {
     $('again').click();
     var p = document.querySelector('.paper'), r = p.getBoundingClientRect();
     if (r.top > innerHeight * .6) setTimeout(function () { p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }, 700);
   });
+  /* 範例的說明文字只屬於範例：換成自己的網址就清掉 */
+  $('url').addEventListener('input', function () { if ($('cap').value === '逛逛 MR DESIGN') $('cap').value = ''; });
   /* 把店長放到碼中間：走和「選檔案」一樣的路 */
   $('putcat').addEventListener('click', function () {
     fetch('donut-sit.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
