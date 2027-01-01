@@ -158,7 +158,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .field input[type=file]{width:100%;font-size:14px}
 .field input[type=file]::file-selector-button{min-height:44px;margin-right:10px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .btn.small{flex:none;min-height:44px;padding:0 13px;font-size:15px;background:var(--soft)}
-.putcat{justify-self:start;display:flex;align-items:center;gap:8px}.putcat img{width:auto;height:34px}
+
 .seg{display:flex;flex-wrap:wrap;gap:7px}
 .seg label{position:relative;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:3px;font-size:15px;font-weight:400;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--paper)}
 .seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
@@ -195,6 +195,16 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <label for="msg">圖案裡的字（選填）</label>
       <input id="msg" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Happy day" value="Hello">
       <span class="hint">可放英文、數字和符號，例如 Hello 或 ♥。中文請寫在下面那格。</span>
+    </div>
+    <div class="field">
+      <span class="lab" id="typelab">字的樣子</span>
+      <div class="seg types" role="radiogroup" aria-labelledby="typelab">
+        <label><input type="radio" name="type" id="type1" value="hand" checked>手寫</label>
+        <label><input type="radio" name="type" id="type2" value="round">圓體</label>
+        <label><input type="radio" name="type" id="type3" value="serif">襯線</label>
+        <label><input type="radio" name="type" id="type4" value="block">方塊</label>
+      </div>
+      <span class="hint">圓體像印刷字，襯線比較典雅，方塊只有大寫。</span>
     </div>
     <div class="field">
       <label for="cap">圖案下方的說明（選填）</label>
@@ -310,7 +320,6 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="field">
       <label for="imgfile">中間放一張圖</label>
       <input type="file" id="imgfile" accept="image/*">
-      <button class="btn small putcat" type="button" id="putcat"><img src="donut-sit.webp" width="436" height="440" alt="">放店長 Donut</button>
       <div class="seg" role="radiogroup" aria-label="中間圖片大小">
         <label><input type="radio" name="imgsize" id="imgsize1" value="7">小</label>
         <label><input type="radio" name="imgsize" id="imgsize2" value="9" checked>中</label>
@@ -402,6 +411,7 @@ window.claude = { use: function (n) {
 <script src="jsQR.js"></script>
 <script src="doodleqr.js"></script>
 <script src="neatqr.js"></script>
+<script src="typeqr.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -559,7 +569,7 @@ window.claude = { use: function (n) {
   function setScan(cls, text) { var s = $('scan'); s.className = 'pill' + (cls ? ' ' + cls : ''); s.textContent = text; }
 
   function make() {
-    var url = normUrl($('url').value), msg = $('msg').value, ink = inkColor(), fill = fillColor(), paper = radio('paper'), style = radio('style') || 'marker', picked = pickedDoodles(), notes = [];
+    var url = normUrl($('url').value), msg = $('msg').value, ink = inkColor(), fill = fillColor(), paper = radio('paper'), style = radio('style') || 'marker', type = radio('type') || 'hand', picked = pickedDoodles(), notes = [];
     $('sample').hidden = !(url === DEF_URL && msg === DEF_MSG && !centerImg && !backImg);
     if (!url) {
       $('out').hidden = true; $('empty').hidden = false; $('empty').textContent = '先貼上連結，就會開始畫。';
@@ -572,8 +582,8 @@ window.claude = { use: function (n) {
     var x = { fill: fill, image: image ? centerImg : null, back: backImg ? { el: backImg.el, href: backImg.href, wash: radio('bgmode') === 'wash' } : null };
     try {
       for (tries = 0; tries < 5; tries++) {
-        g = DoodleQR.generate({ url: url, message: msg, seed: s, style: NeatQR.STYLES[style] ? 'clean' : style, doodles: picked, big: radio('size') === 'big', image: image });
-        if (NeatQR.STYLES[style]) g.pic = NeatQR.draw(g, style);
+        g = TypeQR.wrap(type, function () { var g = DoodleQR.generate({ url: url, message: msg, seed: s, style: NeatQR.STYLES[style] ? 'clean' : style, doodles: picked, big: radio('size') === 'big', image: image });
+          g.pic = NeatQR.STYLES[style] ? NeatQR.draw(g, style, type) : TypeQR.apply(g, type, style); return g; });
         deco = decoFor(g.pic);
         ok = scanOK(g.pic, url, ink, paper, deco, x);
         if (ok !== false) break;
@@ -626,8 +636,12 @@ window.claude = { use: function (n) {
   });
   $('imgclear').addEventListener('click', function () { centerImg = null; $('imgfile').value = ''; this.hidden = true; make(); });
   $('bgclear').addEventListener('click', function () { backImg = null; $('bgfile').value = ''; this.hidden = true; make(); });
-  document.querySelectorAll('input[name=paper],input[name=style],input[name=size],input[name=imgsize],input[name=bgmode]').forEach(function (r) { r.addEventListener('change', make); });
+  document.querySelectorAll('input[name=paper],input[name=type],input[name=size],input[name=imgsize],input[name=bgmode]').forEach(function (r) { r.addEventListener('change', make); });
   if (document.fonts && document.fonts.load) document.fonts.load('700 40px "Huninn"', '掃我預約').then(function () { if ($('cap').value) make(); }).catch(function () {});
+  /* 還沒自己挑過字體時，字跟著風格走：手繪風配手寫，工整風配圓體 */
+  var typed = false;
+  document.querySelectorAll('input[name=type]').forEach(function (r) { r.addEventListener('change', function () { typed = true; }); });
+  document.querySelectorAll('input[name=style]').forEach(function (r) { r.addEventListener('change', function () { if (!typed) $(NeatQR.STYLES[r.value] ? 'type2' : 'type1').checked = true; make(); }); });
   $('inkc').addEventListener('input', function () { $('ink7').checked = true; soon(); });
   $('inkc2').addEventListener('input', function () { $('inkb0').checked = true; soon(); });
   document.querySelectorAll('input[name=ink2],input[name=mode]').forEach(function (r) { r.addEventListener('change', make); });
@@ -689,15 +703,6 @@ window.claude = { use: function (n) {
   });
   /* 範例的說明文字只屬於範例：換成自己的網址就清掉 */
   $('url').addEventListener('input', function () { if ($('cap').value === '逛逛 MR DESIGN') $('cap').value = ''; });
-  /* 把店長放到碼中間：走和「選檔案」一樣的路 */
-  $('putcat').addEventListener('click', function () {
-    fetch('donut-sit.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      var d = new DataTransfer();
-      d.items.add(new File([b], 'donut.webp', { type: 'image/webp' }));
-      $('imgfile').files = d.files;
-      $('imgfile').dispatchEvent(new Event('change'));
-    }).catch(function () { $('putcat').hidden = true; });
-  });
   ['pointerdown', 'keydown', 'scroll'].forEach(function (x) { addEventListener(x, awake, { passive: true }); });
   awake();
 })();
@@ -718,12 +723,13 @@ window.claude = { use: function (n) {
   document.getElementById('url').addEventListener('change', function () { if (!made && this.value) { made = true; ev('tool_qr_own_link'); } });
   document.addEventListener('change', function (e) { if (e.target.type === 'file' && e.isTrusted) ev('tool_qr_picture', e.target.id === 'imgfile' ? 'center' : 'back'); }, true);
   document.addEventListener('change', function (e) { if (e.target.name === 'style' && e.isTrusted) ev('tool_qr_style', e.target.value); });
+  document.addEventListener('change', function (e) { if (e.target.name === 'type' && e.isTrusted) ev('tool_qr_type', e.target.value); });
   document.addEventListener('click', function (e) {
     if (!e.isTrusted) return;
     var a = e.target.closest('a[href]'), b = e.target.closest('button');
     if (a) { var h = a.href; ev(/lin\.ee/.test(h) ? 'tool_click_line' : /instagram/.test(h) ? 'tool_click_ig' : /experiences/.test(h) ? 'tool_click_course' : /font\./.test(h) ? 'tool_click_font' : 'tool_click_site'); return; }
     if (!b) return;
-    var n = { again: 'tool_qr_again', cat: 'tool_cat', png: 'tool_qr_save', svg: 'tool_qr_save', putcat: 'tool_qr_donut' }[b.id];
+    var n = { again: 'tool_qr_again', cat: 'tool_cat', png: 'tool_qr_save', svg: 'tool_qr_save' }[b.id];
     if (n) ev(n, /png|svg/.test(b.id) ? b.id : ''); else if (b.getAttribute('role') === 'tab') ev('tool_tab', b.id.slice(4));
   }, true);
 })();

@@ -22,7 +22,7 @@
   }
   function rbox(x, y, w, h, r) { return box(x, y, w, h, r, r, r, r); }
 
-  function draw(g, style) {
+  function draw(g, style, font) {
     var S = STYLES[style], n = g.n, mod = g.modules, prims = [], skip = new Uint8Array(n * n), slot = new Uint8Array(n * n), i, r, c;
     function at(x, y) { return x >= 0 && y >= 0 && x < n && y < n && mod[y * n + x] && !skip[y * n + x]; }
     function fill(d, k) { if (d) prims.push({ d: d, w: 0, c: k || 0 }); }
@@ -59,6 +59,11 @@
     /* 字和塗鴉 */
     var dn = 0;
     g.items.forEach(function (it) {
+      if (it.kind === 'text' && font && root.TypeQR && root.TypeQR.FONTS[font]) { /* 印刷風的字由 typeqr.js 畫 */
+        fill(root.TypeQR.textPath(g, it, font));
+        it.shape.cells.forEach(function (p) { skip[(p[1] + it.y) * n + p[0] + it.x] = 1; });
+        return;
+      }
       var k = it.kind === 'text' ? 0 : 1 + dn++, inside = '';
       function dark(p) { return mod[(p[1] + it.y) * n + p[0] + it.x]; }
       function xy(p) { return f(p[0] + it.x + 0.5 + Q) + ' ' + f(p[1] + it.y + 0.5 + Q); }
