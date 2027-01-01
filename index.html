@@ -145,7 +145,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .actions{display:flex;flex-wrap:wrap;gap:9px}
 .btn{flex:1 1 auto;min-height:46px;padding:0 16px;border-radius:3px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
 .btn:active{opacity:.6}
-@media (min-width:760px){.actions .btn.main{flex:2 1 0}}
+.actions .btn{white-space:nowrap}
+.preview{container-type:inline-size}
+@container (min-width:480px){.actions .btn{flex:1 1 0}.actions .btn.main{flex:1.4 1 0;min-width:172px}}
 .btn.main{flex-basis:100%;min-height:52px;border:0;background:var(--red);color:#fdf3da;font-size:18px;letter-spacing:.06em;box-shadow:var(--on)}
 .btn.main:active{opacity:1;background:var(--deep)}
 .tabs{display:flex;gap:3px;margin-inline:-12px;padding:6px 6px 8px;background:linear-gradient(#cdb789,#e9dcbf 5px);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
